@@ -15,7 +15,7 @@ public:
     void setIm(double i);
     void unos();
     void stampaj() const;
-    Complex saberiSa(const Complex& c) const;
+    Complex saberiSa(const Complex& c) const; 
     Complex oduzmi(const Complex& c) const;
     double modul() const;
     int uporediPoModulu(const Complex& c) const;

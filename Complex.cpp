@@ -32,26 +32,26 @@ void Complex::unos() {
     cin >> im;
 }
 
-void Complex::stampaj() const {
+void Complex::stampaj() const { 
     if (im >= 0)
         cout << re << " + " << im << "i";
     else
         cout << re << " - " << -im << "i";
 }
 
-Complex Complex::saberiSa(const Complex& c) const {
+Complex Complex::saberiSa(const Complex& c) const { 
     return Complex(re + c.re, im + c.im);
 }
 
-Complex Complex::oduzmi(const Complex& c) const {
-    return Complex(re - c.re, im - c.im);
+Complex Complex::oduzmi(const Complex& c) const { 
+    return Complex(re - c.re, im - c.im); 
 }
 
 double Complex::modul() const {
     return sqrt(re * re + im * im);
 }
 
-int Complex::uporediPoModulu(const Complex& c) const {
+int Complex::uporediPoModulu(const Complex& c) const { 
     double mod1 = this->modul();
     double mod2 = c.modul();
     if (mod1 < mod2)
@@ -61,4 +61,6 @@ int Complex::uporediPoModulu(const Complex& c) const {
     else
         return 0;
 }
+
+
 

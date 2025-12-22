@@ -22,7 +22,7 @@ public:
     void izbaciSaLokacije(int lokacija);
     void izbaciManjeOd(const Complex& vrednost); //modul
     double prosecnaVrednost() const; //modul
-    Buffer& operator=(const Buffer& drugi);
-    friend std::ostream& operator<<(std::ostream& out, const Buffer& buf);
+    Buffer& operator=(const Buffer& drugi); 
+    friend std::ostream& operator<<(std::ostream& out, const Buffer& buf); 
 };
 
