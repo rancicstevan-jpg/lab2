@@ -32,9 +32,13 @@ int main() {
     Buffer rezultat(10);
     rezultat = buf1;
 
+	Buffer rezultatAliSaPlus = buf1 + buf2 + buf3;
+
     rezultat.izbaciSaLokacije(2);
 
     cout << rezultat << endl;
+
+	cout << rezultatAliSaPlus << endl;
 
     return 0;
 }

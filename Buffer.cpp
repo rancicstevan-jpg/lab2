@@ -28,7 +28,16 @@ Buffer::~Buffer() {
 void Buffer::push(const Complex& vrednost) {
     if (trenutnaVelicina < kapacitet) {
         podaci[trenutnaVelicina++] = vrednost;
+        return;
     }
+    // resize if full
+    duplirajVelicinu();
+    if (kapacitet == 0) { // ensure at least capacity 1
+        kapacitet = 1;
+        delete[] podaci;
+        podaci = new Complex[kapacitet];
+    }
+    podaci[trenutnaVelicina++] = vrednost;
 }
 
 Complex Buffer::pop() {
@@ -48,7 +57,7 @@ std::ostream& operator<<(std::ostream& ispis, const Buffer& buf) {
 }
 
 void Buffer::duplirajVelicinu() {
-    int noviKapacitet = kapacitet * 2;
+    int noviKapacitet = (kapacitet == 0) ? 1 : kapacitet * 2;
     Complex* noviPodaci = new Complex[noviKapacitet];
     for (int i = 0; i < trenutnaVelicina; i++) {
         noviPodaci[i] = podaci[i];
@@ -146,6 +155,18 @@ Buffer& Buffer::operator=(const Buffer& drugi) {
     }
 
     return *this;
+}
+
+Buffer operator+(const Buffer& a, const Buffer& b) {
+    int novaVel = a.trenutnaVelicina + b.trenutnaVelicina;
+    Buffer result(novaVel);
+    for (int i = 0; i < a.trenutnaVelicina; i++) {
+        result.push(a.podaci[i]);
+    }
+    for (int i = 0; i < b.trenutnaVelicina; i++) {
+        result.push(b.podaci[i]);
+    }
+    return result;
 }
 
 

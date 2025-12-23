@@ -24,5 +24,6 @@ public:
     double prosecnaVrednost() const; //modul
     Buffer& operator=(const Buffer& drugi); 
     friend std::ostream& operator<<(std::ostream& ispis, const Buffer& buf); 
+    friend Buffer operator+(const Buffer& a, const Buffer& b); 
 };
 
