@@ -32,7 +32,7 @@ int main() {
     Buffer rezultat(10);
     rezultat = buf1;
 
-    rezultat.izbaciSaLokacije(0);
+    rezultat.izbaciSaLokacije(2);
 
     cout << rezultat << endl;
 

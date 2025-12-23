@@ -40,7 +40,7 @@ void Complex::stampaj() const {
 }
 
 Complex Complex::saberiSa(const Complex& c) const { 
-    return Complex(re + c.re, im + c.im);
+    return Complex(re + c.re, im + c.im); 
 }
 
 Complex Complex::oduzmi(const Complex& c) const { 
@@ -48,7 +48,7 @@ Complex Complex::oduzmi(const Complex& c) const {
 }
 
 double Complex::modul() const {
-    return sqrt(re * re + im * im);
+    return sqrt(re * re + im * im); 
 }
 
 int Complex::uporediPoModulu(const Complex& c) const { 

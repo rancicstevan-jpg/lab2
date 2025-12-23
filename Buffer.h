@@ -23,6 +23,6 @@ public:
     void izbaciManjeOd(const Complex& vrednost); //modul
     double prosecnaVrednost() const; //modul
     Buffer& operator=(const Buffer& drugi); 
-    friend std::ostream& operator<<(std::ostream& out, const Buffer& buf); 
+    friend std::ostream& operator<<(std::ostream& ispis, const Buffer& buf); 
 };
 

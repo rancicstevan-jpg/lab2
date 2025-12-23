@@ -39,12 +39,12 @@ Complex Buffer::pop() {
     return Complex(); 
 }
 
-std::ostream& operator<<(std::ostream& out, const Buffer& buf) {
-    for (int i = 0; i < buf.trenutnaVelicina; i++) {
-        buf.podaci[i].stampaj();
-        out << " ";
+std::ostream& operator<<(std::ostream& ispis, const Buffer& buf) { 
+    for (int i = 0; i < buf.trenutnaVelicina; i++) { 
+        buf.podaci[i].stampaj(); 
+        ispis << ", "; 
     }
-    return out;
+    return ispis; 
 }
 
 void Buffer::duplirajVelicinu() {
