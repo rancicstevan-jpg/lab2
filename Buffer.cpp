@@ -30,9 +30,8 @@ void Buffer::push(const Complex& vrednost) {
         podaci[trenutnaVelicina++] = vrednost;
         return;
     }
-    // resize if full
     duplirajVelicinu();
-    if (kapacitet == 0) { // ensure at least capacity 1
+    if (kapacitet == 0) { 
         kapacitet = 1;
         delete[] podaci;
         podaci = new Complex[kapacitet];
@@ -159,14 +158,14 @@ Buffer& Buffer::operator=(const Buffer& drugi) {
 
 Buffer operator+(const Buffer& a, const Buffer& b) {
     int novaVel = a.trenutnaVelicina + b.trenutnaVelicina;
-    Buffer result(novaVel);
+    Buffer sabrani(novaVel);
     for (int i = 0; i < a.trenutnaVelicina; i++) {
-        result.push(a.podaci[i]);
+        sabrani.push(a.podaci[i]);
     }
     for (int i = 0; i < b.trenutnaVelicina; i++) {
-        result.push(b.podaci[i]);
+        sabrani.push(b.podaci[i]);
     }
-    return result;
+    return sabrani;
 }
 
 
